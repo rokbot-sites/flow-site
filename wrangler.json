@@ -1,0 +1,28 @@
+{
+  "name": "flow-site",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "flow-site-db",
+      "database_id": "4c92a68d-91f3-4c91-b327-6426e274c8f2",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": {
+    "enabled": false
+  },
+  "routes": [
+    {
+      "pattern": "flow-site.accrepo.com",
+      "custom_domain": true
+    }
+  ],
+  "workers_dev": false
+}

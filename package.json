@@ -1,0 +1,8 @@
+{
+  "name": "flow-site",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node --check --input-type=module < worker/index.js && node --check public/app.js && node --check public/flow_diff.js"
+  }
+}

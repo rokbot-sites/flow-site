@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src data:; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="data:,">
+<title>流程管理填写页</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<form id="form" novalidate>
+<div class="top">
+ <div class="toprow">
+  <span class="lbl">动作</span>
+  <div class="actions" role="group" aria-label="动作">
+   <button type="button" id="act-new" class="act" data-action="新增">新增</button>
+   <button type="button" id="act-update" class="act" data-action="更新">更新</button>
+   <button type="button" id="act-deprecate" class="act" data-action="弃用">弃用</button>
+   <button type="button" id="act-restore" class="act" data-action="恢复">恢复</button>
+  </div>
+  <span class="sep"></span>
+  <label for="pick" id="pick-label">选择工作项类型</label>
+  <select id="pick"></select>
+  <label for="type" id="type-label" hidden>工作项类型</label>
+  <input type="text" id="type" autocomplete="off" hidden>
+  <span id="type-note" class="note-line" hidden>要换名称，请放弃这一版，再新增一个</span>
+  <label class="check" id="copy-wrap" hidden><input type="checkbox" id="copy-on"> 复制为新类型</label>
+  <label for="copy-src" id="copy-label" hidden>复制来源</label>
+  <select id="copy-src" hidden></select>
+ </div>
+ <div class="toprow">
+  <label for="owner">负责机器人</label>
+  <select id="owner"></select>
+  <p id="status" role="status"></p>
+  <button type="submit" class="main" id="submit">交给萧何审核（0 项）</button>
+ </div>
+ <p id="copy-note" class="note-line" hidden>复制的是现在生效的版本（已弃用的取最后一版），不带这一批里还没生效的改动。</p>
+ <p id="owner-note" class="note-line">负责机器人：开工时默认由它负责，可以临时换人。</p>
+</div>
+<noscript><p class="notice">这个页面需要打开浏览器的脚本功能才能使用。</p></noscript>
+<p id="notice" class="notice" role="alert"></p>
+<p id="hint" class="notice" role="status"></p>
+<p id="e-all" class="notice" role="alert"></p>
+<div class="band">
+ <div id="track"><div id="canvas"></div></div>
+ <p class="note">每个节点的交付物清单（含必读和备用）由机器人提供，不在这里定义</p>
+</div>
+<section id="pending" aria-label="没处理完的" hidden></section>
+<section id="editor" aria-live="off"></section>
+<div class="changes-band">
+ <section id="changes-wrap" aria-label="本次变更">
+  <h2>本次变更</h2>
+  <div id="changes"></div>
+ </section>
+</div>
+<p class="note foot">没提交的内容只存在这台电脑的浏览器里，刷新后还在；某个流程变了，它的草稿会标出来，不会自动清掉。</p>
+</form>
+<script src="flow_diff.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
